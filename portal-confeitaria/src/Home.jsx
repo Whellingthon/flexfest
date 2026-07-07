@@ -42,13 +42,10 @@ const Home = () => {
       console.log("Dados do pedido registrados para o BI com sucesso.");
     } catch (error) {
       console.error("Erro na comunicação com o banco de BI:", error);
-      // Nota técnica: Mesmo se houver erro no seu servidor, o bloco try/catch 
-      // garante que o cliente não seja impedido de finalizar a compra com a Maya.
+    
     }
 
-    // --- 2. PASSO VISÍVEL (Redirecionamento para a Maya) ---
-    // Formata os itens e inclui o valor de cada um e o total
-    const listaItens = carrinho.map(item => 
+      const listaItens = carrinho.map(item => 
       `- ${item.produto} (${item.embalagem}) : R$ ${parseFloat(item.preco).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`
     ).join('%0A');
     
@@ -101,10 +98,10 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-100">
-              <span className="text-white font-black text-xl">F</span>
+              <span className="text-white font-black text-xl">EOS</span>
             </div>
             <h1 className="text-xl font-bold tracking-tight text-slate-800">
-              Portal <span className="text-blue-600">Flex Fest Pro</span>
+              Portal <span className="text-blue-600">E.O.S</span>
             </h1>
           </div>
 

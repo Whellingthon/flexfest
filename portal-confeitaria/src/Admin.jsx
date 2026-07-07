@@ -136,39 +136,44 @@ const handleSubmit = async (e) => {
   return (
     <div className="min-h-screen bg-slate-100 font-sans text-slate-900 flex flex-col">
       {/* Global Header */}
-      <header className="bg-slate-900 text-white sticky top-0 z-50 shadow-xl border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-900/50 rotate-3">
-              <span className="text-white font-black text-xl -rotate-3">A</span>
-            </div>
-            <h1 className="text-xl font-bold tracking-tight">
-              Gestão <span className="text-blue-400">Flex Fest Pro</span>
-            </h1>
-          </div>
+      {/* Global Header E.O.S */}
+<header className="bg-blue-950 text-white sticky top-0 z-50 shadow-xl border-b border-blue-900">
+  <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div className="flex items-center gap-3">
+      {/* Ícone/Logo minimalista */}
+      <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+        <span className="text-blue-600 font-black text-xl italic">EOS</span>
+      </div>
+      <div>
+        <h1 className="text-xl !text-white tracking-tight italic">
+          Painel de Gestão
+  
+</h1>
+        
+      </div>
+    </div>
 
-          <div className="flex items-center gap-6">
-            <div className="hidden sm:flex bg-slate-800 p-1 rounded-xl border border-slate-700 shadow-inner">
-              <button 
-                onClick={() => setActiveTab('bi')}
-                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === 'bi' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}`}
-              >
-                Dashboard BI
-              </button>
-              <button 
-                onClick={() => setActiveTab('crud')}
-                className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === 'crud' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}`}
-              >
-                Catálogo
-              </button>
-            </div>
-            <button onClick={() => navigate('/')} className="text-xs font-bold text-slate-400 hover:text-red-400 transition-colors uppercase tracking-widest">
-              Sair
-            </button>
-          </div>
-        </div>
-      </header>
-
+    <div className="flex items-center gap-6">
+      <div className="hidden sm:flex bg-blue-900 p-1 rounded-xl border border-blue-800 shadow-inner">
+        <button 
+          onClick={() => setActiveTab('bi')}
+          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === 'bi' ? 'bg-blue-600 text-white shadow-md' : 'text-blue-300 hover:text-white'}`}
+        >
+          Dashboard BI
+        </button>
+        <button 
+          onClick={() => setActiveTab('crud')}
+          className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${activeTab === 'crud' ? 'bg-blue-600 text-white shadow-md' : 'text-blue-300 hover:text-white'}`}
+        >
+          Catálogo
+        </button>
+      </div>
+      <button onClick={() => navigate('/')} className="text-xs font-bold text-blue-300 hover:text-red-400 transition-colors uppercase tracking-widest">
+        Sair
+      </button>
+    </div>
+  </div>
+</header>
       <main className="max-w-7xl mx-auto p-6 lg:p-12 w-full flex-grow">
         
         {/* VIEW: DASHBOARD BI */}
