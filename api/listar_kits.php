@@ -2,7 +2,7 @@
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
 
-require '../config/database.php';
+require_once __DIR__ . '/config/database.php';
 
 $categoria = isset($_GET['categoria']) ? $_GET['categoria'] : '';
 
@@ -16,7 +16,7 @@ if (!empty($categoria)) {
     $sql .= " WHERE p.categoria LIKE :categoria";
 }
 
-$stmt = $pdo->prepare($sql);
+$stmt = $conn->prepare($sql);
 
 if (!empty($categoria)) {
     $stmt->execute(['categoria' => "%$categoria%"]);

@@ -32,7 +32,7 @@ const Home = () => {
 
     try {
       // Dispara os dados para a sua API PHP
-      await fetch('http://localhost:8000/api/registrar_pedido.php', {
+      await fetch('https://flexfest.site.je/api/registrar_pedido.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +67,7 @@ const Home = () => {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`http://localhost:8000/api/listar_kits.php?categoria=${busca}`)
+    fetch(`https://flexfest.site.je/api/listar_kits.php?categoria=${busca}`)
       .then(res => res.json())
       .then(data => {
         const dadosVindosDoBanco = Array.isArray(data) ? data : [];

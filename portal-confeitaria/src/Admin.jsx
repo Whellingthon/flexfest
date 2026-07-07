@@ -19,13 +19,21 @@ const Admin = () => {
 
   useEffect(() => {
     // Carrega Catálogo
-    fetch('http://localhost:8000/api/listar_kits.php')
-      .then(res => res.json())
-      .then(data => setProdutos(Array.isArray(data) ? data : []))
-      .catch(err => console.error("Erro ao carregar produtos:", err));
+    fetch('https://flexfest.site.je/api/listar_kits.php')
+  .then(res => res.text()) // Primeiro, pegamos como texto puro
+  .then(text => {
+      console.log("Resposta bruta do servidor:", text); // Veja no console do F12 o que está chegando
+      try {
+          const data = JSON.parse(text);
+          setProdutos(Array.isArray(data) ? data : []);
+      } catch (e) {
+          console.error("Não é um JSON válido:", text);
+      }
+  })
+  .catch(err => console.error("Erro na requisição:", err));
 
     // Carrega Dados de BI
-    fetch('http://localhost:8000/api/dados_bi.php')
+    fetch('https://flexfest.site.je/api/dados_bi.php')
       .then(res => res.json())
       .then(data => setPedidos(Array.isArray(data) ? data : []))
       .catch(err => console.error("Erro ao carregar BI:", err));
@@ -79,20 +87,44 @@ const Admin = () => {
   };
 
   // --- LÓGICA CRUD ---
-  const handleInputChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+const handleInputChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
   
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (isEditing) {
-      setProdutos(produtos.map(p => (p.id === formData.id ? formData : p)));
-      alert('Produto atualizado com sucesso!');
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  // 1. Enviar para o PHP salvar no banco
+  try {
+    const response = await fetch('https://flexfest.site.je/api/salvar_produto.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify({
+    produto: formData.produto,     // Se 'produto' for o nome, envie assim
+    embalagem: formData.embalagem,  // Se 'embalagem' for o nome, envie assim
+    preco: formData.preco,
+    imagem_url: formData.imagem_url
+  })
+});
+    const result = await response.json();
+
+    if (result.status === 'sucesso') {
+      // 2. Só atualiza a tela se o banco confirmou
+      if (isEditing) {
+        setProdutos(produtos.map(p => (p.id === formData.id ? formData : p)));
+      } else {
+        setProdutos([...produtos, { ...formData, id: result.novo_id }]);
+      }
+      alert('Produto salvo no banco!');
     } else {
-      setProdutos([...produtos, { ...formData, id: Date.now() }]);
-      alert('Produto cadastrado com sucesso!');
+      alert('Erro ao salvar no banco: ' + result.mensagem);
     }
-    setFormData({ id: '', produto: '', embalagem: '', preco: '', imagem_url: '' });
-    setIsEditing(false);
-  };
+  } catch (err) {
+    console.error("Erro na comunicação:", err);
+    alert('Erro de conexão com o servidor.');
+  }
+
+  setFormData({ id: '', produto: '', embalagem: '', preco: '', imagem_url: '' });
+  setIsEditing(false);
+};
 
   const handleEdit = (p) => { setFormData(p); setIsEditing(true); };
   const handleDelete = (id) => {
